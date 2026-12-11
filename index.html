@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIGGPA ERP Login — 5 Responsive Demo Templates</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; }
+    .font-serif-gov { font-family: 'Merriweather', Georgia, serif; }
+    .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .login-view:not(.active) { display: none !important; }
+    #templateSwitcher { position: fixed; top: 14px; right: 18px; z-index: 9999; }
+    #templateDropdown { display: none; }
+    #templateDropdown.open { display: block; }
+    .v1-hero-bg {
+      background-color: #0b2545;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px),
+        linear-gradient(145deg, #071930 0%, #0f3460 55%, #164e96 100%);
+      background-size: 26px 26px, 100% 100%;
+    }
+    .v2-backdrop {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.25), rgba(30, 58, 138, 0.20)),
+        url('assets/aiggpa-campus.jpg') center/cover no-repeat fixed;
+    }
+    .v3-bg {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(30, 27, 75, 0.65)),
+        url('assets/bg-template3-left.jpg') center/cover no-repeat;
+    }
+    .v4-wrapper-bg {
+      background: linear-gradient(135deg, rgba(240, 253, 250, 0.45), rgba(224, 242, 254, 0.40)),
+        url('assets/bg-emerald-waves.jpg') center/cover no-repeat fixed;
+    }
+    .v5-heritage-bg {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.18)),
+        url('assets/aiggpa-official-bg.jpg') center/cover no-repeat fixed;
+    }
+    .v6-sky-bg {
+      background: linear-gradient(180deg, #b8dcf8 0%, #dceeff 38%, #f4f9ff 72%, #e6f2ff 100%);
+    }
+    .v7-emerald-photo {
+      background: linear-gradient(180deg, rgba(10, 63, 50, 0.34), rgba(10, 63, 50, 0.45)),
+        url('assets/aiggpa-campus.jpg') center/cover no-repeat fixed;
+    }
+    .v8-outer-bg {
+      background: linear-gradient(180deg, rgba(240, 246, 255, 0.18), rgba(240, 246, 255, 0.25)),
+        url('assets/aiggpa-official-bg.jpg') center/cover no-repeat fixed;
+    }
+    .v8-campus-blue {
+      background: linear-gradient(145deg, rgba(19, 43, 90, 0.92), rgba(23, 74, 178, 0.80)),
+        url('assets/aiggpa-campus.jpg') center/cover no-repeat;
+    }
+    .v6-orbit-wrap {
+      position: relative;
+      width: 550px;
+      height: 550px;
+      margin: 0 auto;
+    }
+    .v6-orbit-ring {
+      position: absolute;
+      inset: 60px;
+      border-radius: 9999px;
+      border: 4px solid rgba(37, 99, 235, 0.25);
+      box-shadow: 0 0 36px rgba(59, 130, 246, 0.24), inset 0 0 28px rgba(59, 130, 246, 0.14);
+    }
+    .v6-orbit-spokes {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .v6-center-hub {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 196px; height: 196px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 28%, #2580ff, #083082 78%);
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 20px 45px rgba(8, 48, 130, 0.42), 0 0 0 10px rgba(59, 130, 246, 0.18);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: #fff; padding: 16px; z-index: 10;
+    }
+    .v6-node {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 146px; height: 146px;
+      margin-top: -73px; margin-left: -73px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 12px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14), 0 0 0 4px rgba(255, 255, 255, 0.7);
+      z-index: 12;
+      transition: box-shadow 0.2s ease;
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitCounterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    .v6-orbit-spinner {
+      position: absolute;
+      inset: 0;
+      animation: orbitSpin 45s linear infinite;
+    }
+    .v6-node-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: orbitCounterSpin 45s linear infinite;
+    }
+    .v6-orbit-wrap:hover .v6-orbit-spinner,
+    .v6-orbit-wrap:hover .v6-node-content {
+      animation-play-state: paused;
+    }
+    .v6-node:hover {
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.24), 0 0 0 6px rgba(255, 255, 255, 0.9);
+    }
+    @media (min-width: 640px) and (max-height: 840px) {
+      .v6-orbit-wrap { transform: scale(0.84); margin: -42px auto; }
+    }
+    @media (min-width: 640px) and (max-height: 720px) {
+      .v6-orbit-wrap { transform: scale(0.72); margin: -76px auto; }
+      .v6-login-card { padding: 1.15rem 1.4rem !important; }
+      .v6-card-head { margin-bottom: 0.75rem !important; }
+      .v6-card-shield { width: 2.75rem !important; height: 2.75rem !important; margin-bottom: 0.5rem !important; }
+      .v6-card-form > div { margin-top: 0.65rem !important; }
+    }
+    @media (min-width: 640px) and (max-height: 620px) {
+      .v6-orbit-wrap { transform: scale(0.62); margin: -104px auto; }
+    }
+    @media (max-width: 639px) {
+      .v6-orbit-wrap {
+        width: 100%; height: auto;
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+      }
+      .v6-orbit-spinner {
+        position: static;
+        display: contents;
+        animation: none;
+      }
+      .v6-node-content {
+        animation: none;
+      }
+      .v6-orbit-ring, .v6-orbit-spokes { display: none; }
+      .v6-center-hub {
+        position: static; transform: none; grid-column: span 2;
+        width: 100%; height: auto; border-radius: 18px; padding: 14px;
+      }
+      .v6-node {
+        position: static; margin: 0; transform: none !important;
+        width: 100%; height: auto; min-height: 108px; border-radius: 18px;
+      }
+    }
+    .hex-outer {
+      width: 168px;
+      height: 192px;
+      padding: 3.5px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .hex-outer:hover {
+      transform: translateY(-4px);
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.25));
+    }
+    .hex-inner {
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px 10px;
+    }
+    @media (max-width: 520px) {
+      .hex-cluster { transform: scale(0.76); margin: -36px 0; }
+    }
+    /* Laptop & MacBook 125%-150% scaling: zero-scroll fit */
+    @media (min-width: 1024px) and (max-height: 820px) {
+      .hex-cluster { transform: scale(0.92); margin: -18px 0; }
+      #view-1 .v1-hero-bg { padding: 1.75rem 2.5rem !important; }
+      #view-1 .logos-row, #view-1 .mb-6 { margin-bottom: 1rem !important; }
+      #view-2, #view-4 { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
+      #view-2 form, #view-3 form, #view-4 form, #view-5 form { row-gap: 0.75rem; }
+      #view-2 form > div, #view-3 form > div, #view-4 form > div, #view-5 form > div { margin-top: 0.65rem !important; }
+      #view-2 input, #view-2 button[type="submit"], #view-2 canvas { height: 2.5rem !important; }
+      #view-3 .v3-bg { padding: 1.75rem 2.25rem !important; }
+      #view-4 .lg\:col-span-7, #view-4 .lg\:col-span-5 { padding: 1.75rem !important; }
+      #view-5 main { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+    }
+    @media (min-width: 1024px) and (max-height: 700px) {
+      .hex-cluster { transform: scale(0.78); margin: -48px 0; }
+      #view-1 .v1-hero-bg { padding: 1.25rem 2rem !important; }
+      #view-1 h1 { font-size: 1.65rem !important; margin-bottom: 0.5rem !important; }
+      #view-1 .grid { gap: 0.5rem !important; }
+      #view-1 .grid > div { padding: 0.55rem 0.75rem !important; }
+      #view-1 .lg\:col-span-5 > div { padding: 1.25rem 1.5rem !important; }
+      #view-2 main, #view-4 main { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
+      #view-2 .lg\:col-span-6, #view-4 .lg\:col-span-7, #view-4 .lg\:col-span-5 { padding: 1.25rem 1.5rem !important; }
+      #view-2 .grid { gap: 0.5rem !important; }
+      #view-2 .grid > div { padding: 0.5rem 0.65rem !important; }
+      #view-3 .v3-bg, #view-3 .lg\:col-span-5 { padding: 1.25rem 1.75rem !important; }
+      #view-5 .lg\:col-span-5, #view-5 .lg\:col-span-7 { padding: 1.35rem 1.75rem !important; }
+      .login-view input, .login-view button[type="submit"] { height: 2.35rem !important; }
+      .login-view canvas { height: 2.35rem !important; }
+      .login-view form > div { margin-top: 0.5rem !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ==================== TOP-RIGHT TEMPLATE DROPDOWN ==================== -->
+  <div class="fixed top-3 right-3 sm:top-4 sm:right-5 z-50" id="templateSwitcher">
+    <button
+      id="templateMenuBtn"
+      type="button"
+      onclick="toggleTemplateDropdown()"
+      class="inline-flex items-center gap-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white px-3 py-1.5 text-[11px] font-semibold shadow-lg border border-white/15 backdrop-blur-md transition"
+    >
+      <i class="fa-solid fa-layer-group text-sky-400 text-[11px]"></i>
+      <span id="currentTemplateLabel">Templates</span>
+      <i id="dropdownChevron" class="fa-solid fa-chevron-down text-[10px] text-slate-300 transition-transform duration-200"></i>
+    </button>
+
+    <div
+      id="templateDropdown"
+      class="absolute right-0 mt-2 w-64 rounded-2xl bg-slate-900/95 text-white border border-white/15 shadow-2xl backdrop-blur-xl p-1.5"
+    >
+      <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+        Select Login Template
+      </div>
+      <button type="button" data-view="6" data-name="Template 1: Radial Hub Portal" onclick="selectTemplate(6, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-circle-nodes w-4 text-center"></i> 1. Radial Hub Portal</span>
+        <i class="fa-solid fa-check tpl-check"></i>
+      </button>
+      <button type="button" data-view="1" data-name="Template 2: Institutional Split" onclick="selectTemplate(1, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-columns w-4 text-center"></i> 2. Institutional Split</span>
+        <i class="fa-solid fa-check tpl-check hidden"></i>
+      </button>
+      <button type="button" data-view="2" data-name="Template 3: Glassmorphic" onclick="selectTemplate(2, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-wand-magic-sparkles w-4 text-center"></i> 3. Glassmorphic Portal</span>
+        <i class="fa-solid fa-check tpl-check hidden"></i>
+      </button>
+      <button type="button" data-view="3" data-name="Template 4: Infographic Showcase" onclick="selectTemplate(3, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-chart-pie w-4 text-center"></i> 4. Infographic Showcase</span>
+        <i class="fa-solid fa-check tpl-check hidden"></i>
+      </button>
+      <button type="button" data-view="4" data-name="Template 5: Emerald GovTech" onclick="selectTemplate(4, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-building-columns w-4 text-center"></i> 5. Emerald GovTech</span>
+        <i class="fa-solid fa-check tpl-check hidden"></i>
+      </button>
+      <button type="button" data-view="5" data-name="Template 6: Official Heritage" onclick="selectTemplate(5, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-landmark w-4 text-center"></i> 6. Official Heritage</span>
+        <i class="fa-solid fa-check tpl-check hidden"></i>
+      </button>
+      <button type="button" data-view="7" data-name="Template 7: Emerald Central" onclick="selectTemplate(7, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-seedling w-4 text-center"></i> 7. Emerald Central</span>
+        <i class="fa-solid fa-check tpl-check hidden"></i>
+      </button>
+      <button type="button" data-view="8" data-name="Template 8: Editorial Blue Split" onclick="selectTemplate(8, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-table-columns w-4 text-center"></i> 8. Editorial Blue Split</span>
+        <i class="fa-solid fa-check tpl-check hidden"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== OPTION 1: INSTITUTIONAL SPLIT ==================== -->
+  <section id="view-1" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col lg:grid lg:grid-cols-12 bg-slate-100 text-slate-900">
+    <!-- Left Hero -->
+    <div class="hidden md:flex lg:col-span-7 v1-hero-bg text-white p-6 sm:p-10 lg:p-14 flex-col justify-between relative overflow-hidden">
+      <img src="assets/aiggpa-sketch-watermark.png" alt="" class="pointer-events-none select-none absolute bottom-10 right-0 w-[88%] max-w-2xl invert opacity-[0.09] mix-blend-screen z-0" />
+      <div class="relative z-10">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+          <div class="bg-white/95 px-3.5 py-2 rounded-xl shadow-lg h-14 sm:h-16 flex items-center">
+            <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-9 sm:h-11 w-auto object-contain" />
+          </div>
+          <div class="bg-white/95 px-3.5 py-2 rounded-xl shadow-lg h-14 sm:h-16 flex items-center">
+            <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-9 sm:h-11 w-auto object-contain" />
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-4 sm:mb-5">
+          <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+          Government of Madhya Pradesh
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight mb-4 tracking-tight">
+          Atal Bihari Vajpayee <span class="text-sky-300">Institute of Good Governance and Policy Analysis</span> (AIGGPA)
+        </h1>
+        <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-2xl mb-6 sm:mb-8">
+          A registered body of Government of Madhya Pradesh under Public Service Management Department. Unified Enterprise Resource Planning &amp; Governance Portal.
+        </p>
+
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-300/90 mb-3">7 Core ERP Modules</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl">
+          <div class="group flex items-center gap-3.5 bg-gradient-to-br from-sky-400/15 to-blue-500/10 hover:from-sky-400/25 hover:to-blue-500/20 border border-sky-400/30 rounded-2xl p-3.5 backdrop-blur-md shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-400/20 border border-sky-300/30 text-sky-300 grid place-items-center shrink-0"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div><div class="text-sm font-bold text-white leading-tight">Finance Management</div><div class="text-[11px] text-sky-100/75">Budget &amp; Accounts</div></div>
+          </div>
+          <div class="group flex items-center gap-3.5 bg-gradient-to-br from-emerald-400/15 to-teal-500/10 hover:from-emerald-400/25 hover:to-teal-500/20 border border-emerald-400/30 rounded-2xl p-3.5 backdrop-blur-md shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-400/20 border border-emerald-300/30 text-emerald-300 grid place-items-center shrink-0"><i class="fa-solid fa-users"></i></div>
+            <div><div class="text-sm font-bold text-white leading-tight">Human Resource Management</div><div class="text-[11px] text-emerald-100/75">Staff &amp; Service Book</div></div>
+          </div>
+          <div class="group flex items-center gap-3.5 bg-gradient-to-br from-amber-400/15 to-yellow-500/10 hover:from-amber-400/25 hover:to-yellow-500/20 border border-amber-400/30 rounded-2xl p-3.5 backdrop-blur-md shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/30 text-amber-300 grid place-items-center shrink-0"><i class="fa-solid fa-book-open"></i></div>
+            <div><div class="text-sm font-bold text-white leading-tight">Library Management</div><div class="text-[11px] text-amber-100/75">Books &amp; Catalog</div></div>
+          </div>
+          <div class="group flex items-center gap-3.5 bg-gradient-to-br from-rose-400/15 to-pink-500/10 hover:from-rose-400/25 hover:to-pink-500/20 border border-rose-400/30 rounded-2xl p-3.5 backdrop-blur-md shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-rose-400/20 border border-rose-300/30 text-rose-300 grid place-items-center shrink-0"><i class="fa-solid fa-diagram-project"></i></div>
+            <div><div class="text-sm font-bold text-white leading-tight">Project Management</div><div class="text-[11px] text-rose-100/75">Tasks &amp; Milestones</div></div>
+          </div>
+          <div class="group flex items-center gap-3.5 bg-gradient-to-br from-violet-400/15 to-indigo-500/10 hover:from-violet-400/25 hover:to-indigo-500/20 border border-violet-400/30 rounded-2xl p-3.5 backdrop-blur-md shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-violet-400/20 border border-violet-300/30 text-violet-300 grid place-items-center shrink-0"><i class="fa-solid fa-hotel"></i></div>
+            <div><div class="text-sm font-bold text-white leading-tight">Guest House Management</div><div class="text-[11px] text-violet-100/75">Room &amp; Bookings</div></div>
+          </div>
+          <div class="group flex items-center gap-3.5 bg-gradient-to-br from-cyan-400/15 to-sky-500/10 hover:from-cyan-400/25 hover:to-sky-500/20 border border-cyan-400/30 rounded-2xl p-3.5 backdrop-blur-md shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-cyan-400/20 border border-cyan-300/30 text-cyan-300 grid place-items-center shrink-0"><i class="fa-solid fa-cubes"></i></div>
+            <div><div class="text-sm font-bold text-white leading-tight">Store &amp; Procurement Management</div><div class="text-[11px] text-cyan-100/75">Inventory &amp; Purchases</div></div>
+          </div>
+          <div class="sm:col-span-2 group flex items-center gap-3.5 bg-gradient-to-r from-indigo-400/20 via-blue-500/15 to-amber-400/15 hover:from-indigo-400/30 hover:to-amber-400/25 border border-amber-300/35 rounded-2xl p-3.5 backdrop-blur-md shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/35 text-amber-300 grid place-items-center shrink-0"><i class="fa-solid fa-user-shield"></i></div>
+            <div><div class="text-sm font-bold text-white leading-tight">Role Based User Access Management</div><div class="text-[11px] text-amber-100/80">Roles, Permissions &amp; Access Control</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-200/80">
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-shield-halved text-sky-300"></i> Single Sign-On &bull; Secure AIGGPA ERP Portal</span>
+        <span>&copy; 2026 AIGGPA. All Rights Reserved.</span>
+      </div>
+    </div>
+
+    <!-- Right Form -->
+    <div class="lg:col-span-5 bg-slate-50 flex-1 flex items-center justify-center p-5 sm:p-8 lg:p-10">
+      <div class="w-full max-w-md bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200">
+        <!-- Mobile-only Department Logo & Name -->
+        <div class="flex md:hidden items-center gap-3 pb-4 mb-4 border-b border-slate-200">
+          <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-9 w-auto" />
+          <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-9 w-auto" />
+          <div class="leading-tight">
+            <div class="text-xs font-extrabold text-[#0a2342]">AIGGPA ERP</div>
+            <div class="text-[11px] text-slate-500">Atal Bihari Vajpayee Institute of Good Governance &amp; Policy Analysis</div>
+          </div>
+        </div>
+        <div class="hidden md:grid w-11 h-11 rounded-xl bg-blue-50 text-blue-600 place-items-center mb-4 text-lg">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0a2342] mb-1">AIGGPA ERP LOGIN</h2>
+        <p class="text-sm text-slate-500 mb-5">Enter your credentials to access your account</p>
+
+        <div id="alert-1" class="hidden mb-4 p-3 rounded-xl text-xs sm:text-sm items-center gap-2"></div>
+
+        <form onsubmit="return handleDemoSubmit(event, 1)" class="space-y-4">
+          <div>
+            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">Username / User ID <span class="text-red-500">*</span></label>
+            <div class="relative">
+              <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input id="u-1" type="text" placeholder="Enter Username" class="w-full h-11 pl-10 pr-4 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">Password <span class="text-red-500">*</span></label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input id="p-1" type="password" placeholder="Enter Password" class="w-full h-11 pl-10 pr-10 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
+              <button type="button" onclick="togglePw('p-1', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800">
+                <i class="fa-solid fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">Security Verification Code <span class="text-red-500">*</span></label>
+            <div class="flex items-center gap-2">
+              <canvas id="cv-1" width="126" height="44" class="border border-slate-300 rounded-xl bg-slate-100 shrink-0"></canvas>
+              <button type="button" onclick="drawCap(1)" title="Refresh Code" class="h-11 w-11 border border-slate-300 rounded-xl bg-slate-50 hover:bg-slate-200 text-slate-600 grid place-items-center shrink-0">
+                <i class="fa-solid fa-arrows-rotate text-sm"></i>
+              </button>
+              <input id="ci-1" type="text" maxlength="8" placeholder="Code" class="w-full min-w-0 h-11 px-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs sm:text-sm pt-1">
+            <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer">
+              <input type="checkbox" checked class="rounded text-blue-600" /> Remember me
+            </label>
+            <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(1, 'Password reset link sent (Demo).', 'ok')" class="text-blue-600 font-semibold hover:underline">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="w-full h-11 rounded-xl bg-gradient-to-r from-blue-700 to-[#0f3460] text-white text-sm font-semibold shadow-lg shadow-blue-700/25 hover:opacity-95 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+        </form>
+
+        <div class="mt-5 text-center text-xs text-slate-500">
+          &copy; 2026 AIGGPA, Govt. of Madhya Pradesh
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OPTION 2: GLASSMORPHIC PORTAL ==================== -->
+  <section id="view-2" class="login-view font-jakarta min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v2-backdrop text-white px-4 sm:px-8 py-5 sm:py-6 relative overflow-x-hidden">
+    <div class="fixed inset-0 bg-slate-900/15 backdrop-blur-[6px] pointer-events-none z-0"></div>
+    <header class="w-full flex flex-wrap items-center justify-start gap-3 pr-0 sm:pr-56 relative z-10">
+      <div class="flex items-center gap-3">
+        <img src="assets/MP_LOGO.svg" alt="MP Logo" class="h-10 bg-white/95 px-2 py-1 rounded-lg" />
+        <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-10 bg-white/95 px-2 py-1 rounded-lg" />
+        <div>
+          <strong class="block text-sm sm:text-base">AIGGPA ERP Portal</strong>
+          <span class="text-xs text-white/75">Government of Madhya Pradesh</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto my-auto py-4 relative z-10">
+      <div class="p-2 sm:p-2.5 rounded-[28px] bg-white/25 backdrop-blur-md border border-white/40 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch rounded-[22px] overflow-hidden bg-white shadow-xl">
+          <!-- Left Blue-to-Teal Gradient + 7 White Module Cards -->
+          <div class="hidden md:flex lg:col-span-6 bg-gradient-to-br from-[#1b399c] via-[#1768b8] to-[#1aa3b8] text-white p-6 sm:p-8 flex-col justify-center">
+            <div class="mb-5">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Integrated ERP Platform</h1>
+              <p class="text-xs sm:text-sm text-sky-100/85 mt-0.5">Core Management Module</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex items-center gap-3 bg-white hover:bg-slate-50 rounded-2xl p-3 shadow-md transition hover:-translate-y-0.5">
+                <div class="w-10 h-10 rounded-full bg-blue-600 text-white grid place-items-center shrink-0 shadow-sm"><i class="fa-solid fa-indian-rupee-sign text-sm"></i></div>
+                <div class="text-xs font-bold text-slate-800 leading-snug">Finance<br />Management</div>
+              </div>
+              <div class="flex items-center gap-3 bg-white hover:bg-slate-50 rounded-2xl p-3 shadow-md transition hover:-translate-y-0.5">
+                <div class="w-10 h-10 rounded-full bg-orange-500 text-white grid place-items-center shrink-0 shadow-sm"><i class="fa-solid fa-users text-sm"></i></div>
+                <div class="text-xs font-bold text-slate-800 leading-snug">Human Resource<br />Management</div>
+              </div>
+              <div class="flex items-center gap-3 bg-white hover:bg-slate-50 rounded-2xl p-3 shadow-md transition hover:-translate-y-0.5">
+                <div class="w-10 h-10 rounded-full bg-purple-600 text-white grid place-items-center shrink-0 shadow-sm"><i class="fa-solid fa-user-lock text-sm"></i></div>
+                <div class="text-xs font-bold text-slate-800 leading-snug">Role Based User<br />Access Management</div>
+              </div>
+              <div class="flex items-center gap-3 bg-white hover:bg-slate-50 rounded-2xl p-3 shadow-md transition hover:-translate-y-0.5">
+                <div class="w-10 h-10 rounded-full bg-emerald-500 text-white grid place-items-center shrink-0 shadow-sm"><i class="fa-solid fa-clipboard-check text-sm"></i></div>
+                <div class="text-xs font-bold text-slate-800 leading-snug">Project<br />Management</div>
+              </div>
+              <div class="flex items-center gap-3 bg-white hover:bg-slate-50 rounded-2xl p-3 shadow-md transition hover:-translate-y-0.5">
+                <div class="w-10 h-10 rounded-full bg-rose-500 text-white grid place-items-center shrink-0 shadow-sm"><i class="fa-solid fa-bed text-sm"></i></div>
+                <div class="text-xs font-bold text-slate-800 leading-snug">Guest House<br />Management</div>
+              </div>
+              <div class="flex items-center gap-3 bg-white hover:bg-slate-50 rounded-2xl p-3 shadow-md transition hover:-translate-y-0.5">
+                <div class="w-10 h-10 rounded-full bg-amber-500 text-white grid place-items-center shrink-0 shadow-sm"><i class="fa-solid fa-cubes text-sm"></i></div>
+                <div class="text-xs font-bold text-slate-800 leading-snug">Store &amp; Procurement<br />Management</div>
+              </div>
+              <div class="flex items-center gap-3 bg-white hover:bg-slate-50 rounded-2xl p-3 shadow-md transition hover:-translate-y-0.5">
+                <div class="w-10 h-10 rounded-full bg-indigo-600 text-white grid place-items-center shrink-0 shadow-sm"><i class="fa-solid fa-book-open text-sm"></i></div>
+                <div class="text-xs font-bold text-slate-800 leading-snug">Library<br />Management</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Crisp White Login Form -->
+          <div class="lg:col-span-6 bg-white text-slate-900 p-7 sm:p-11 flex flex-col justify-center">
+            <div class="flex items-center gap-3.5 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-700 text-white grid place-items-center shadow-md shrink-0">
+                <i class="fa-solid fa-shield-halved text-xl"></i>
+              </div>
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#0b2545] leading-tight">AIGGPA ERP LOGIN</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Enter your credentials to access your account</p>
+              </div>
+            </div>
+
+            <div id="alert-2" class="hidden mb-4 p-3 rounded-xl text-xs sm:text-sm items-center gap-2"></div>
+
+            <form onsubmit="return handleDemoSubmit(event, 2)" class="space-y-5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Username / User ID <span class="text-red-500">*</span></label>
+                <div class="relative">
+                  <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                  <input id="u-2" type="text" placeholder="Enter Username" class="w-full h-12 pl-10 pr-4 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password <span class="text-red-500">*</span></label>
+                <div class="relative">
+                  <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                  <input id="p-2" type="password" placeholder="Enter Password" class="w-full h-12 pl-10 pr-10 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
+                  <button type="button" onclick="togglePw('p-2', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800">
+                    <i class="fa-solid fa-eye text-sm"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Security Verification Code <span class="text-red-500">*</span></label>
+                <div class="flex items-center gap-2">
+                  <canvas id="cv-2" width="126" height="48" class="rounded-xl border border-blue-200 bg-[#eef3ff] shrink-0"></canvas>
+                  <button type="button" onclick="drawCap(2)" class="h-12 w-12 rounded-xl bg-slate-50 border border-slate-300 hover:bg-slate-200 text-slate-700 grid place-items-center shrink-0">
+                    <i class="fa-solid fa-arrows-rotate text-sm"></i>
+                  </button>
+                  <input id="ci-2" type="text" maxlength="8" placeholder="Enter Code" class="w-full min-w-0 h-12 px-3 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600" />
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 pt-1">
+                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked /> Remember me</label>
+                <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(2, 'Reset link dispatched (Demo).', 'ok')" class="text-blue-700 font-semibold hover:underline">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="w-full h-12 rounded-xl bg-gradient-to-r from-orange-500 via-indigo-600 to-blue-600 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 hover:brightness-105 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-right-to-bracket"></i> Sign In
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="hidden md:block text-center text-xs text-white/85 relative z-10">
+      &copy; 2026 AIGGPA, Government of Madhya Pradesh. All Rights Reserved.
+    </footer>
+  </section>
+
+  <!-- ==================== OPTION 7: EMERALD CENTRAL ==================== -->
+  <section id="view-7" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v7-emerald-photo text-[#173f34] px-4 py-4 sm:py-5 relative overflow-x-hidden">
+    <div class="fixed inset-0 bg-[#0a3f32]/20 backdrop-blur-[6px] pointer-events-none z-0"></div>
+    <div class="hidden md:block relative z-10"></div>
+
+    <main class="w-full max-w-[430px] mx-auto my-auto bg-[#f6fbf6]/95 backdrop-blur-md border border-[#d5e8d9] border-t-[5px] border-t-[#238066] rounded-[28px] shadow-2xl p-6 sm:p-7 relative z-10">
+      <div class="text-center border-b border-[#d8e5db] pb-3.5 mb-4">
+        <div class="inline-flex items-center gap-4 bg-white border border-[#dceade] rounded-2xl px-3.5 py-2 mb-2.5 shadow-sm">
+          <img src="assets/MP_LOGO.svg" alt="Madhya Pradesh emblem" class="h-8 sm:h-9 w-auto" />
+          <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA logo" class="h-8 sm:h-9 w-auto" />
+        </div>
+        <strong class="block text-xs sm:text-[13px] font-semibold leading-snug text-[#173f34]">
+          Atal Bihari Vajpayee Institute of Good Governance and Policy Analysis
+        </strong>
+        <span class="block text-[11px] text-[#56756b] mt-0.5">Government of Madhya Pradesh</span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-bold text-[#13513d] tracking-tight">AIGGPA ERP Login</h2>
+      <p class="text-xs sm:text-sm text-[#56756b] mt-1 mb-4">Enter your credentials to access the ERP portal.</p>
+
+      <div id="alert-7" class="hidden mb-3 p-2.5 rounded-lg text-xs items-center gap-2"></div>
+
+      <form onsubmit="return handleDemoSubmit(event, 7)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-[#173f34] mb-1">Username / User ID</label>
+          <input id="u-7" type="text" placeholder="Enter your user ID" class="w-full h-10 px-3.5 bg-white border border-[#c9ddd3] rounded-xl text-sm text-[#173f34] focus:outline-none focus:border-[#16735a] focus:ring-2 focus:ring-[#16735a]/15" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#173f34] mb-1">Password</label>
+          <div class="relative">
+            <input id="p-7" type="password" placeholder="Enter your password" class="w-full h-10 pl-3.5 pr-10 bg-white border border-[#c9ddd3] rounded-xl text-sm text-[#173f34] focus:outline-none focus:border-[#16735a] focus:ring-2 focus:ring-[#16735a]/15" />
+            <button type="button" onclick="togglePw('p-7', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#16735a] hover:text-[#13513d]">
+              <i class="fa-solid fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#173f34] mb-1">Security verification</label>
+          <div class="flex items-center gap-2">
+            <canvas id="cv-7" width="122" height="40" class="rounded-lg border border-[#c9ddd3] bg-white shrink-0"></canvas>
+            <button type="button" onclick="drawCap(7)" class="h-10 w-10 rounded-lg border border-[#c9ddd3] bg-[#eef5f1] hover:bg-[#dfece5] text-[#16735a] grid place-items-center shrink-0">
+              <i class="fa-solid fa-arrows-rotate text-sm"></i>
+            </button>
+            <input id="ci-7" type="text" maxlength="8" placeholder="Enter code" class="w-full min-w-0 h-10 px-3 bg-white border border-[#c9ddd3] rounded-xl text-sm text-[#173f34] focus:outline-none focus:border-[#16735a]" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-0.5">
+          <label class="inline-flex items-center gap-1.5 text-[#56756b] cursor-pointer"><input type="checkbox" checked /> Remember me</label>
+          <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(7, 'Password recovery is available in the live portal.', 'ok')" class="text-[#16735a] font-semibold hover:underline">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="w-full h-11 rounded-full bg-[#16735a] hover:bg-[#135e49] text-white text-sm font-semibold shadow-lg shadow-emerald-900/20 transition flex items-center justify-between px-5">
+          <span>Sign in</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </main>
+
+    <footer class="hidden md:block text-center text-[11px] text-white/90 relative z-10">
+      &copy; 2026 AIGGPA. All rights reserved. &bull; Government of Madhya Pradesh
+    </footer>
+  </section>
+
+  <!-- ==================== OPTION 8: EDITORIAL BLUE SPLIT ==================== -->
+  <section id="view-8" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v8-outer-bg text-[#112343] px-4 sm:px-8 py-4 sm:py-6">
+    <div class="hidden md:block"></div>
+
+    <main class="w-full max-w-[1160px] mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 items-stretch rounded-[22px] overflow-hidden bg-white shadow-2xl shadow-slate-900/10">
+      <!-- Left Editorial Blue Campus Panel -->
+      <div class="hidden md:flex lg:col-span-7 v8-campus-blue text-white p-7 sm:p-9 flex-col justify-between gap-5">
+        <div class="border-b border-white/20 pb-4 max-w-md">
+          <div class="flex items-center gap-3 mb-3">
+            <img src="assets/MP_LOGO.svg" alt="Madhya Pradesh emblem" class="w-11 h-11 object-contain p-1.5 bg-white rounded-lg" />
+            <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA logo" class="w-11 h-11 object-contain p-1.5 bg-white rounded-lg" />
+          </div>
+          <strong class="block text-sm font-semibold leading-snug">Atal Bihari Vajpayee Institute of Good Governance and Policy Analysis</strong>
+          <span class="block text-xs text-blue-100/80 mt-1">Government of Madhya Pradesh</span>
+        </div>
+
+        <div>
+          <span class="text-[11px] font-semibold tracking-widest uppercase text-sky-200">AIGGPA &middot; ENTERPRISE RESOURCE PLANNING</span>
+          <h1 class="text-2xl sm:text-3xl font-bold leading-tight mt-2 mb-2">Integrated services.<br />Efficient governance.</h1>
+          <p class="text-xs sm:text-sm text-blue-100/85 max-w-md">Access institute services through one integrated platform for employees and administrators.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-blue-200 mb-2.5">Institute services</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-indian-rupee-sign text-sky-300 w-4 text-center"></i><span>Finance Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-users text-sky-300 w-4 text-center"></i><span>Human Resource Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-book-open text-sky-300 w-4 text-center"></i><span>Library Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-diagram-project text-sky-300 w-4 text-center"></i><span>Project Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-hotel text-sky-300 w-4 text-center"></i><span>Guest House Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-cubes text-sky-300 w-4 text-center"></i><span>Store &amp; Procurement Management</span></div>
+            <div class="col-span-2 flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-user-shield text-sky-300 w-4 text-center"></i><span>Role Based User Access Management</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Clean White Form -->
+      <div class="lg:col-span-5 bg-white p-6 sm:p-9 flex flex-col justify-center">
+        <!-- Mobile-only Department Logo & Name -->
+        <div class="flex md:hidden items-center gap-3 pb-4 mb-4 border-b border-slate-200">
+          <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-9 w-auto" />
+          <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-9 w-auto" />
+          <div class="leading-tight">
+            <div class="text-xs font-extrabold text-[#112343]">AIGGPA ERP</div>
+            <div class="text-[11px] text-slate-500">Atal Bihari Vajpayee Institute of Good Governance &amp; Policy Analysis</div>
+          </div>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#112343]">AIGGPA ERP Login</h2>
+        <p class="text-xs sm:text-sm text-[#52627c] mt-1 mb-5">Enter your credentials to access the ERP portal.</p>
+
+        <div id="alert-8" class="hidden mb-4 p-3 rounded-lg text-xs sm:text-sm items-center gap-2"></div>
+
+        <form onsubmit="return handleDemoSubmit(event, 8)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-[#112343] mb-1">Username / User ID</label>
+            <input id="u-8" type="text" placeholder="Enter your user ID" class="w-full h-10 px-3.5 bg-[#fbfcfe] border border-[#ccd7e2] rounded-lg text-sm focus:outline-none focus:bg-white focus:border-[#174bc2] focus:ring-2 focus:ring-[#174bc2]/15" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#112343] mb-1">Password</label>
+            <div class="relative">
+              <input id="p-8" type="password" placeholder="Enter your password" class="w-full h-10 pl-3.5 pr-10 bg-[#fbfcfe] border border-[#ccd7e2] rounded-lg text-sm focus:outline-none focus:bg-white focus:border-[#174bc2] focus:ring-2 focus:ring-[#174bc2]/15" />
+              <button type="button" onclick="togglePw('p-8', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#174bc2] hover:text-[#112343]">
+                <i class="fa-solid fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#112343] mb-1">Security verification</label>
+            <div class="flex items-center gap-2">
+              <canvas id="cv-8" width="122" height="40" class="rounded border border-[#ccd7e2] bg-[#f2f6fa] shrink-0"></canvas>
+              <button type="button" onclick="drawCap(8)" class="h-10 w-10 rounded-lg border border-[#ccd7e2] bg-[#f2f6fa] hover:bg-[#e2ebf3] text-[#174bc2] grid place-items-center shrink-0">
+                <i class="fa-solid fa-arrows-rotate text-sm"></i>
+              </button>
+              <input id="ci-8" type="text" maxlength="8" placeholder="Enter code" class="w-full min-w-0 h-10 px-3 bg-[#fbfcfe] border border-[#ccd7e2] rounded-lg text-sm focus:outline-none focus:bg-white focus:border-[#174bc2]" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <label class="inline-flex items-center gap-1.5 text-[#52627c] cursor-pointer"><input type="checkbox" checked /> Remember me</label>
+            <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(8, 'Password recovery is available in the live portal.', 'ok')" class="text-[#174bc2] font-semibold hover:underline">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="w-full h-11 rounded-lg bg-[#174bc2] hover:brightness-95 text-white text-sm font-semibold shadow-lg shadow-blue-900/15 transition flex items-center justify-between px-4">
+            <span>Sign in</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="hidden md:flex justify-between text-xs text-[#52627c] max-w-[1160px] w-full mx-auto">
+      <span>&copy; 2026 AIGGPA. All rights reserved.</span>
+      <span>Government of Madhya Pradesh</span>
+    </footer>
+  </section>
+
+  <!-- ==================== OPTION 3: INFOGRAPHIC SHOWCASE (LEFT INFOGRAPHIC + MODULES, RIGHT LOGIN) ==================== -->
+  <section id="view-3" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col lg:grid lg:grid-cols-12 bg-white text-slate-900">
+    <!-- Left: Full-Height Background + Coded Multicolor Card Infographic -->
+    <div class="hidden md:flex lg:col-span-7 v3-bg text-white flex-col justify-between p-6 sm:p-9 lg:p-11 lg:rounded-r-[56px] lg:shadow-2xl overflow-hidden">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-9 bg-white/95 px-2 py-1 rounded-xl shadow" />
+          <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-9 bg-white/95 px-2 py-1 rounded-xl shadow" />
+          <div class="w-px h-6 bg-white/25"></div>
+          <div>
+            <div class="text-xs sm:text-sm font-bold leading-tight text-white">AIGGPA ERP</div>
+            <div class="text-[11px] text-indigo-100/80">Government of Madhya Pradesh</div>
+          </div>
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold text-white leading-snug mb-1.5">
+          Atal Bihari Vajpayee Institute of Good Governance &amp; Policy Analysis
+        </h1>
+        <p class="text-xs text-indigo-100/80 max-w-xl">
+          Unified workflows across all 7 core departments under Public Service Management Department, Government of Madhya Pradesh.
+        </p>
+      </div>
+
+      <!-- 7-Hexagon Honeycomb Infographic -->
+      <div class="my-4 flex items-center justify-center relative">
+        <div class="hex-cluster relative select-none">
+          <!-- Row 1: 2 Hexagons -->
+          <div class="flex justify-center gap-3.5">
+            <div class="hex-outer bg-gradient-to-b from-blue-400 to-blue-600">
+              <div class="hex-inner bg-gradient-to-b from-white to-blue-50">
+                <div class="w-11 h-11 rounded-xl bg-blue-600 text-white grid place-items-center mb-2 shadow-md"><i class="fa-solid fa-indian-rupee-sign text-lg"></i></div>
+                <div class="text-xs font-extrabold text-slate-900 leading-tight">Finance<br />Management</div>
+              </div>
+            </div>
+            <div class="hex-outer bg-gradient-to-b from-orange-400 to-orange-600">
+              <div class="hex-inner bg-gradient-to-b from-white to-orange-50">
+                <div class="w-11 h-11 rounded-xl bg-orange-500 text-white grid place-items-center mb-2 shadow-md"><i class="fa-solid fa-users text-base"></i></div>
+                <div class="text-[11.5px] font-extrabold text-slate-900 leading-tight">Human Resource<br />Management</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: 3 Hexagons -->
+          <div class="flex justify-center gap-3.5 -mt-11">
+            <div class="hex-outer bg-gradient-to-b from-purple-400 to-purple-600">
+              <div class="hex-inner bg-gradient-to-b from-white to-purple-50">
+                <div class="w-11 h-11 rounded-xl bg-purple-600 text-white grid place-items-center mb-2 shadow-md"><i class="fa-solid fa-user-lock text-base"></i></div>
+                <div class="text-[11px] font-extrabold text-slate-900 leading-tight">Role Based User<br />Access Mgmt</div>
+              </div>
+            </div>
+            <div class="hex-outer bg-gradient-to-b from-emerald-400 to-emerald-600">
+              <div class="hex-inner bg-gradient-to-b from-white to-emerald-50">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white grid place-items-center mb-2 shadow-md"><i class="fa-solid fa-clipboard-check text-lg"></i></div>
+                <div class="text-xs font-extrabold text-slate-900 leading-tight">Project<br />Management</div>
+              </div>
+            </div>
+            <div class="hex-outer bg-gradient-to-b from-rose-400 to-rose-600">
+              <div class="hex-inner bg-gradient-to-b from-white to-rose-50">
+                <div class="w-11 h-11 rounded-xl bg-rose-500 text-white grid place-items-center mb-2 shadow-md"><i class="fa-solid fa-bed text-base"></i></div>
+                <div class="text-xs font-extrabold text-slate-900 leading-tight">Guest House<br />Management</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: 2 Hexagons -->
+          <div class="flex justify-center gap-3.5 -mt-11">
+            <div class="hex-outer bg-gradient-to-b from-amber-400 to-amber-600">
+              <div class="hex-inner bg-gradient-to-b from-white to-amber-50">
+                <div class="w-11 h-11 rounded-xl bg-amber-500 text-white grid place-items-center mb-2 shadow-md"><i class="fa-solid fa-cubes text-base"></i></div>
+                <div class="text-[11.5px] font-extrabold text-slate-900 leading-tight">Store &amp;<br />Procurement</div>
+              </div>
+            </div>
+            <div class="hex-outer bg-gradient-to-b from-indigo-400 to-indigo-600">
+              <div class="hex-inner bg-gradient-to-b from-white to-indigo-50">
+                <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white grid place-items-center mb-2 shadow-md"><i class="fa-solid fa-book-open text-base"></i></div>
+                <div class="text-xs font-extrabold text-slate-900 leading-tight">Library<br />Management</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-indigo-100/75 flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-lock text-amber-300"></i> 256-bit TLS Encrypted Single Sign-On</span>
+        <span>7 Core Modules Connected</span>
+      </div>
+    </div>
+
+    <!-- Right: Full-Height Clean White Form Panel -->
+    <div class="lg:col-span-5 bg-white flex-1 flex flex-col justify-between p-6 sm:p-10 lg:p-12">
+      <div class="flex md:hidden items-center gap-3 pb-4 mb-4 border-b border-slate-200">
+        <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-9" />
+        <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-9" />
+        <div class="w-px h-6 bg-slate-300"></div>
+        <div>
+          <div class="text-sm font-bold leading-tight text-slate-900">AIGGPA ERP</div>
+          <div class="text-xs text-slate-500">Government of Madhya Pradesh</div>
+        </div>
+      </div>
+      <div class="hidden md:block"></div>
+
+      <div class="w-full max-w-sm mx-auto my-8 lg:my-0">
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-3">
+          <i class="fa-solid fa-shield-halved"></i> Single Sign-On
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Portal Sign In</h2>
+        <p class="text-sm text-slate-500 mb-6">Enter your employee ID and security code</p>
+
+        <div id="alert-3" class="hidden mb-4 p-3 rounded-xl text-xs sm:text-sm items-center gap-2"></div>
+
+        <form onsubmit="return handleDemoSubmit(event, 3)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Username / User ID <span class="text-red-500">*</span></label>
+            <div class="relative">
+              <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input id="u-3" type="text" placeholder="Enter Username" class="w-full h-11 pl-10 pr-4 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password <span class="text-red-500">*</span></label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input id="p-3" type="password" placeholder="Enter Password" class="w-full h-11 pl-10 pr-10 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15" />
+              <button type="button" onclick="togglePw('p-3', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800">
+                <i class="fa-solid fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Security Verification Code <span class="text-red-500">*</span></label>
+            <div class="flex items-center gap-2">
+              <canvas id="cv-3" width="120" height="44" class="border border-slate-300 rounded-xl bg-slate-50 shrink-0"></canvas>
+              <button type="button" onclick="drawCap(3)" class="h-11 w-10 border border-slate-300 rounded-xl bg-slate-50 hover:bg-slate-200 text-slate-600 grid place-items-center shrink-0">
+                <i class="fa-solid fa-arrows-rotate text-sm"></i>
+              </button>
+              <input id="ci-3" type="text" maxlength="8" placeholder="Code" class="w-full min-w-0 h-11 px-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-indigo-600" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs sm:text-sm pt-1">
+            <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer"><input type="checkbox" checked /> Keep me signed in</label>
+            <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(3, 'Reset instructions sent (Demo).', 'ok')" class="text-indigo-700 font-semibold hover:underline">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to AIGGPA ERP
+          </button>
+        </form>
+      </div>
+
+      <div class="hidden md:flex text-xs text-slate-400 flex-wrap justify-between gap-2">
+        <span>&copy; 2026 AIGGPA, Govt. of Madhya Pradesh</span>
+        <span>Privacy &bull; Terms &bull; Help</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OPTION 4: EMERALD GOVTECH (UNIFIED STRETCHED SPLIT CARD) ==================== -->
+  <section id="view-4" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v4-wrapper-bg text-slate-900 px-4 sm:px-8 py-5 sm:py-6">
+    <header class="w-full flex flex-wrap items-center justify-start gap-3 pr-0 sm:pr-56">
+      <div class="flex items-center gap-3">
+        <img src="assets/MP_LOGO.svg" alt="MP Logo" class="h-10 bg-white px-2 py-1 rounded-xl shadow-sm border border-teal-100" />
+        <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-10 bg-white px-2 py-1 rounded-xl shadow-sm border border-teal-100" />
+        <div>
+          <div class="font-bold text-sm sm:text-base text-teal-950">AIGGPA ERP</div>
+          <div class="text-xs text-teal-800">Government of Madhya Pradesh</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto my-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch rounded-3xl overflow-hidden shadow-2xl shadow-teal-950/15 border border-teal-200/80 bg-gradient-to-br from-teal-800 via-teal-900 to-emerald-950">
+        <!-- Left Rich Emerald Panel -->
+        <div class="hidden md:flex lg:col-span-7 bg-gradient-to-br from-teal-800 via-teal-900 to-emerald-950 text-white p-6 sm:p-10 flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-teal-100 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-4">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Single Sign-On &bull; Secure Portal
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-2">
+              Atal Bihari Vajpayee Institute of Good Governance &amp; Policy Analysis
+            </h1>
+            <p class="text-xs sm:text-sm text-teal-100/85 mb-6">
+              Public Service Management Department, Govt. of Madhya Pradesh.
+            </p>
+
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-3">7 Core ERP Modules</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="flex items-center gap-3 bg-white/10 border border-white/15 rounded-xl p-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 grid place-items-center shrink-0"><i class="fa-solid fa-indian-rupee-sign text-xs"></i></div>
+                <div><div class="text-xs font-bold">Finance Management</div><div class="text-[10px] text-teal-100/75">Budget &amp; Accounts</div></div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 border border-white/15 rounded-xl p-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 grid place-items-center shrink-0"><i class="fa-solid fa-users text-xs"></i></div>
+                <div><div class="text-xs font-bold">Human Resource Management</div><div class="text-[10px] text-teal-100/75">Staff &amp; Service Book</div></div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 border border-white/15 rounded-xl p-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 grid place-items-center shrink-0"><i class="fa-solid fa-book-open text-xs"></i></div>
+                <div><div class="text-xs font-bold">Library Management</div><div class="text-[10px] text-teal-100/75">Books &amp; Catalog</div></div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 border border-white/15 rounded-xl p-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 grid place-items-center shrink-0"><i class="fa-solid fa-diagram-project text-xs"></i></div>
+                <div><div class="text-xs font-bold">Project Management</div><div class="text-[10px] text-teal-100/75">Tasks &amp; Milestones</div></div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 border border-white/15 rounded-xl p-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 grid place-items-center shrink-0"><i class="fa-solid fa-hotel text-xs"></i></div>
+                <div><div class="text-xs font-bold">Guest House Management</div><div class="text-[10px] text-teal-100/75">Room &amp; Bookings</div></div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 border border-white/15 rounded-xl p-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 grid place-items-center shrink-0"><i class="fa-solid fa-cubes text-xs"></i></div>
+                <div><div class="text-xs font-bold">Store &amp; Procurement Management</div><div class="text-[10px] text-teal-100/75">Inventory &amp; Purchases</div></div>
+              </div>
+              <div class="sm:col-span-2 flex items-center gap-3 bg-white/10 border border-white/15 rounded-xl p-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 grid place-items-center shrink-0"><i class="fa-solid fa-user-shield text-xs"></i></div>
+                <div><div class="text-xs font-bold">Role Based User Access Management</div><div class="text-[10px] text-teal-100/75">Roles, Permissions &amp; Access Control</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/15 text-xs text-teal-100/75 flex items-center gap-2">
+            <i class="fa-solid fa-lock text-emerald-300"></i> 256-bit TLS Encrypted Government Portal
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white lg:rounded-l-[44px] p-6 sm:p-10 flex flex-col justify-center">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-700 grid place-items-center text-lg border border-teal-100">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">AIGGPA ERP Login</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Sign in to your account</p>
+            </div>
+          </div>
+
+          <div id="alert-4" class="hidden mb-4 p-3 rounded-xl text-xs sm:text-sm items-center gap-2"></div>
+
+          <form onsubmit="return handleDemoSubmit(event, 4)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Username / User ID <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="u-4" type="text" placeholder="Enter Username" class="w-full h-11 pl-10 pr-4 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="p-4" type="password" placeholder="Enter Password" class="w-full h-11 pl-10 pr-10 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15" />
+                <button type="button" onclick="togglePw('p-4', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800">
+                  <i class="fa-solid fa-eye text-sm"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Security Verification Code <span class="text-red-500">*</span></label>
+              <div class="flex items-center gap-2">
+                <canvas id="cv-4" width="122" height="44" class="rounded-xl border border-teal-200 bg-teal-50 shrink-0"></canvas>
+                <button type="button" onclick="drawCap(4)" class="h-11 w-11 rounded-xl border border-slate-300 bg-slate-50 hover:bg-teal-50 text-teal-800 grid place-items-center shrink-0">
+                  <i class="fa-solid fa-arrows-rotate text-sm"></i>
+                </button>
+                <input id="ci-4" type="text" maxlength="8" placeholder="Code" class="w-full min-w-0 h-11 px-3 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-teal-600" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 pt-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked /> Remember me</label>
+              <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(4, 'Reset link sent (Demo).', 'ok')" class="text-teal-700 font-semibold hover:underline">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="w-full h-11 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-sm font-bold shadow-lg shadow-teal-600/25 hover:brightness-105 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-right-to-bracket"></i> Sign In to ERP
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="hidden md:block text-center text-xs text-slate-700">&copy; 2026 AIGGPA, Govt. of Madhya Pradesh. All Rights Reserved.</footer>
+  </section>
+
+  <!-- ==================== OPTION 5: OFFICIAL HERITAGE (CLEAN EXECUTIVE PORTAL CARD) ==================== -->
+  <section id="view-5" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v5-heritage-bg text-stone-900">
+    <div class="h-1.5 w-full bg-gradient-to-r from-orange-600 via-white to-green-700 shrink-0"></div>
+
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
+      <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 items-stretch bg-white border border-stone-200/90 rounded-3xl overflow-hidden shadow-2xl shadow-stone-900/10">
+        <!-- Left: Official Crest & Institutional Identity -->
+        <div class="hidden md:flex lg:col-span-5 bg-gradient-to-br from-[#162d4c] via-[#1e3a5f] to-[#0f2942] text-white p-7 sm:p-9 flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center gap-3 mb-7">
+              <div class="bg-white/95 px-2.5 py-1.5 rounded-xl shadow-md">
+                <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-9 w-auto" />
+              </div>
+              <div class="bg-white/95 px-2.5 py-1.5 rounded-xl shadow-md">
+                <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-9 w-auto" />
+              </div>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4">
+              <i class="fa-solid fa-landmark"></i> Govt. of Madhya Pradesh
+            </span>
+
+            <h1 class="font-serif-gov text-xl sm:text-2xl leading-snug text-white mb-3">
+              Atal Bihari Vajpayee Institute of Good Governance &amp; Policy Analysis
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200/80 leading-relaxed mb-6">
+              Public Service Management Department &bull; Official Enterprise Resource Planning Gateway.
+            </p>
+
+            <div class="space-y-3 border-t border-white/15 pt-5 text-xs text-slate-200/90">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-shield-halved text-amber-300 w-4"></i>
+                <span>Single Sign-On &bull; Encrypted Session</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-user-check text-amber-300 w-4"></i>
+                <span>Role-Based Authorized Access</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-file-shield text-amber-300 w-4"></i>
+                <span>Audit-Compliant State Portal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-white/15 text-[11px] text-slate-300/75">
+            &copy; 2026 AIGGPA. All Rights Reserved.
+          </div>
+        </div>
+
+        <!-- Right: Clean Login Form -->
+        <div class="lg:col-span-7 bg-white p-7 sm:p-10 flex flex-col justify-center">
+          <!-- Mobile-only Department Logo & Name -->
+          <div class="flex md:hidden items-center gap-3 pb-4 mb-4 border-b border-stone-200">
+            <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-9 w-auto" />
+            <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-9 w-auto" />
+            <div class="leading-tight">
+              <div class="text-xs font-extrabold text-[#1e3a5f]">AIGGPA ERP</div>
+              <div class="text-[11px] text-stone-500">Atal Bihari Vajpayee Institute of Good Governance &amp; Policy Analysis</div>
+            </div>
+          </div>
+          <div class="mb-6">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-amber-700 mb-1">AIGGPA ERP Portal</div>
+            <h2 class="font-serif-gov text-xl sm:text-2xl text-[#1e3a5f]">Sign In to Your Account</h2>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1">Enter your official credentials and verification code</p>
+          </div>
+
+          <div id="alert-5" class="hidden mb-4 p-3 rounded-xl text-xs sm:text-sm items-center gap-2"></div>
+
+          <form onsubmit="return handleDemoSubmit(event, 5)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1.5">Username / User ID <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                <input id="u-5" type="text" placeholder="Enter Username" class="w-full h-11 pl-10 pr-4 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/15" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1.5">Password <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                <input id="p-5" type="password" placeholder="Enter Password" class="w-full h-11 pl-10 pr-10 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/15" />
+                <button type="button" onclick="togglePw('p-5', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-800">
+                  <i class="fa-solid fa-eye text-sm"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1.5">Security Verification Code <span class="text-red-500">*</span></label>
+              <div class="flex items-center gap-2">
+                <canvas id="cv-5" width="122" height="44" class="border border-stone-300 rounded-xl bg-stone-50 shrink-0"></canvas>
+                <button type="button" onclick="drawCap(5)" class="h-11 w-11 border border-stone-300 rounded-xl bg-stone-50 hover:bg-stone-200 text-stone-700 grid place-items-center shrink-0">
+                  <i class="fa-solid fa-arrows-rotate text-sm"></i>
+                </button>
+                <input id="ci-5" type="text" maxlength="8" placeholder="Code" class="w-full min-w-0 h-11 px-3 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#1e3a5f]" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs sm:text-sm text-stone-600 pt-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked /> Remember me</label>
+              <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(5, 'Reset instructions sent (Demo).', 'ok')" class="text-orange-700 font-semibold hover:underline">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="w-full h-11 rounded-xl bg-gradient-to-r from-[#1e3a5f] to-[#0f2942] text-white text-sm font-bold hover:brightness-110 transition flex items-center justify-center gap-2 shadow-lg shadow-[#1e3a5f]/25">
+              <i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <div class="shrink-0"></div>
+  </section>
+
+  <!-- ==================== OPTION 6: RADIAL HUB PORTAL ==================== -->
+  <section id="view-6" class="login-view active min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v6-sky-bg text-slate-900 relative overflow-x-hidden">
+    <!-- Top-Left Official Header -->
+    <header class="w-full px-4 sm:px-8 pt-12 sm:pt-3 pb-1 flex items-center gap-2.5 sm:gap-3 pr-4 sm:pr-64 relative z-10 shrink-0">
+      <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-8 sm:h-10 w-auto" />
+      <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-8 sm:h-10 w-auto" />
+      <div class="w-px h-7 sm:h-8 bg-slate-400/60"></div>
+      <div class="leading-tight">
+        <div class="text-[10px] sm:text-[10.5px] font-semibold text-slate-700">Atal Bihari Vajpayee</div>
+        <div class="text-[11px] sm:text-sm font-extrabold text-[#082557]">Institute of Good Governance</div>
+        <div class="text-[10px] sm:text-[11px] font-bold text-[#082557]">and Policy Analysis (AIGGPA)</div>
+      </div>
+    </header>
+
+    <!-- Main: Left Radial Orbit + Right Login Card -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-8 my-auto py-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+      <!-- Left Radial Hub -->
+      <div class="hidden md:flex lg:col-span-7 items-center justify-center">
+        <div class="v6-orbit-wrap">
+          <div class="v6-orbit-ring"></div>
+
+          <!-- Center Hub (Stationary) -->
+          <div class="v6-center-hub">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/30 grid place-items-center mb-2 shadow-inner">
+              <i class="fa-solid fa-desktop text-xl text-white"></i>
+            </div>
+            <div class="text-base font-extrabold leading-tight tracking-tight">Core<br />Management<br />Modules</div>
+          </div>
+
+          <!-- Slowly Orbiting Spokes + 7 Nodes -->
+          <div class="v6-orbit-spinner">
+            <svg class="v6-orbit-spokes" viewBox="0 0 550 550">
+              <g stroke="rgba(37, 99, 235, 0.35)" stroke-width="3" stroke-linecap="round">
+                <line x1="275" y1="275" x2="275" y2="59" />
+                <line x1="275" y1="275" x2="445" y2="142" />
+                <line x1="275" y1="275" x2="485" y2="327" />
+                <line x1="275" y1="275" x2="363" y2="472" />
+                <line x1="275" y1="275" x2="174" y2="466" />
+                <line x1="275" y1="275" x2="62" y2="313" />
+                <line x1="275" y1="275" x2="105" y2="142" />
+              </g>
+            </svg>
+
+            <!-- 1. Finance Management (Top -90deg) -->
+            <div class="v6-node border-[3px] border-amber-400" style="transform: rotate(-90deg) translate(216px) rotate(90deg);">
+              <div class="v6-node-content">
+                <i class="fa-solid fa-indian-rupee-sign text-2xl text-blue-700 mb-1.5"></i>
+                <div class="text-xs font-extrabold text-slate-900 leading-snug">Finance<br />Management</div>
+              </div>
+            </div>
+
+            <!-- 2. Human Resource Management (-38deg) -->
+            <div class="v6-node border-[3px] border-orange-500" style="transform: rotate(-38deg) translate(216px) rotate(38deg);">
+              <div class="v6-node-content">
+                <i class="fa-solid fa-users text-2xl text-orange-600 mb-1.5"></i>
+                <div class="text-[11px] font-extrabold text-slate-900 leading-snug">Human<br />Resource<br />Management</div>
+              </div>
+            </div>
+
+            <!-- 3. Role Based User Access Management (14deg) -->
+            <div class="v6-node border-[3px] border-purple-500" style="transform: rotate(14deg) translate(216px) rotate(-14deg);">
+              <div class="v6-node-content">
+                <i class="fa-solid fa-user-lock text-2xl text-purple-600 mb-1.5"></i>
+                <div class="text-[11px] font-extrabold text-slate-900 leading-snug">Role Based<br />User Access<br />Management</div>
+              </div>
+            </div>
+
+            <!-- 4. Project Management (66deg) -->
+            <div class="v6-node border-[3px] border-emerald-500" style="transform: rotate(66deg) translate(216px) rotate(-66deg);">
+              <div class="v6-node-content">
+                <i class="fa-solid fa-layer-group text-2xl text-emerald-600 mb-1.5"></i>
+                <div class="text-xs font-extrabold text-slate-900 leading-snug">Project<br />Management</div>
+              </div>
+            </div>
+
+            <!-- 5. Library Management (118deg) -->
+            <div class="v6-node border-[3px] border-violet-600" style="transform: rotate(118deg) translate(216px) rotate(-118deg);">
+              <div class="v6-node-content">
+                <i class="fa-solid fa-book-open text-2xl text-violet-700 mb-1.5"></i>
+                <div class="text-xs font-extrabold text-slate-900 leading-snug">Library<br />Management</div>
+              </div>
+            </div>
+
+            <!-- 6. Store & Procurement Management (170deg) -->
+            <div class="v6-node border-[3px] border-yellow-500" style="transform: rotate(170deg) translate(216px) rotate(-170deg);">
+              <div class="v6-node-content">
+                <i class="fa-solid fa-cubes text-2xl text-amber-600 mb-1.5"></i>
+                <div class="text-[11px] font-extrabold text-slate-900 leading-snug">Store &amp;<br />Procurement<br />Management</div>
+              </div>
+            </div>
+
+            <!-- 7. Guest House Management (218deg) -->
+            <div class="v6-node border-[3px] border-pink-500" style="transform: rotate(218deg) translate(216px) rotate(-218deg);">
+              <div class="v6-node-content">
+                <i class="fa-solid fa-bed text-2xl text-pink-600 mb-1.5"></i>
+                <div class="text-xs font-extrabold text-slate-900 leading-snug">Guest House<br />Management</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: White Login Card with Corner Ribbon -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="v6-login-card w-full max-w-[385px] bg-white rounded-3xl p-6 sm:p-7 shadow-2xl shadow-blue-950/15 border border-white relative overflow-hidden">
+          <!-- Top-Right Corner Ribbon -->
+          <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-amber-400 pointer-events-none"></div>
+          <div class="absolute -top-11 -right-4 w-24 h-24 rounded-full bg-blue-700 pointer-events-none"></div>
+
+          <div class="v6-card-head text-center mb-4 relative z-10">
+            <div class="v6-card-shield w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 text-white grid place-items-center shadow-lg shadow-blue-600/30">
+              <i class="fa-solid fa-shield-halved text-xl"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#082557]">
+              AIGGPA <span class="text-amber-500">ERP</span> LOGIN
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Sign in to access the ERP platform</p>
+          </div>
+
+          <div id="alert-6" class="hidden mb-3 p-2.5 rounded-xl text-xs items-center gap-2"></div>
+
+          <form onsubmit="return handleDemoSubmit(event, 6)" class="v6-card-form space-y-3.5 relative z-10">
+            <div>
+              <div class="relative">
+                <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="u-6" type="text" placeholder="Enter Username" class="w-full h-11 pl-10 pr-4 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
+              </div>
+            </div>
+
+            <div>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="p-6" type="password" placeholder="Enter Password" class="w-full h-11 pl-10 pr-10 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
+                <button type="button" onclick="togglePw('p-6', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800">
+                  <i class="fa-solid fa-eye text-sm"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Security Verification Code</label>
+              <div class="flex items-center gap-2">
+                <canvas id="cv-6" width="122" height="44" class="rounded-xl border border-blue-200 bg-[#e6efff] shrink-0"></canvas>
+                <button type="button" onclick="drawCap(6)" class="h-11 w-11 border border-slate-300 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-700 grid place-items-center shrink-0">
+                  <i class="fa-solid fa-arrows-rotate text-sm"></i>
+                </button>
+                <input id="ci-6" type="text" maxlength="8" placeholder="Enter Code" class="w-full min-w-0 h-11 px-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs sm:text-sm pt-1">
+              <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer"><input type="checkbox" /> Remember me</label>
+              <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(6, 'Reset instructions sent (Demo).', 'ok')" class="text-blue-700 font-semibold hover:underline">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="w-full h-11 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-blue-800 text-white text-sm font-bold shadow-lg shadow-blue-700/30 hover:brightness-105 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-right-to-bracket"></i> Sign In
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Curved Orange & Blue Wave Footer -->
+    <footer class="hidden md:block relative w-full shrink-0">
+      <svg viewBox="0 0 1440 130" preserveAspectRatio="none" class="w-full h-12 sm:h-16 block">
+        <path d="M0,18 C320,115 740,115 1120,42 C1280,12 1380,4 1440,2 L1440,130 L0,130 Z" fill="#f59e0b"></path>
+        <path d="M0,34 C330,125 760,122 1140,54 C1295,26 1385,18 1440,16 L1440,130 L0,130 Z" fill="#0747a6"></path>
+      </svg>
+      <div class="bg-[#0747a6] text-white/90 px-4 sm:px-10 py-2 flex flex-col sm:flex-row justify-between items-center gap-1.5 text-[11px] sm:text-xs">
+        <span>&copy; 2026 <strong>AIGGPA</strong>. All Rights Reserved.</span>
+        <span>Privacy Policy &nbsp;|&nbsp; Terms of Service &nbsp;|&nbsp; Help &amp; Support</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== OPTION 7: EMERALD CENTRAL ==================== -->
+  <section id="view-7" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v7-emerald-photo text-[#173f34] px-4 py-4 sm:py-5 relative overflow-x-hidden">
+    <div class="fixed inset-0 bg-[#0a3f32]/20 backdrop-blur-[6px] pointer-events-none z-0"></div>
+    <div class="hidden md:block relative z-10"></div>
+
+    <main class="w-full max-w-[430px] mx-auto my-auto bg-[#f6fbf6]/95 backdrop-blur-md border border-[#d5e8d9] border-t-[5px] border-t-[#238066] rounded-[28px] shadow-2xl p-6 sm:p-7 relative z-10">
+      <div class="text-center border-b border-[#d8e5db] pb-3.5 mb-4">
+        <div class="inline-flex items-center gap-4 bg-white border border-[#dceade] rounded-2xl px-3.5 py-2 mb-2.5 shadow-sm">
+          <img src="assets/MP_LOGO.svg" alt="Madhya Pradesh emblem" class="h-8 sm:h-9 w-auto" />
+          <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA logo" class="h-8 sm:h-9 w-auto" />
+        </div>
+        <strong class="block text-xs sm:text-[13px] font-semibold leading-snug text-[#173f34]">
+          Atal Bihari Vajpayee Institute of Good Governance and Policy Analysis
+        </strong>
+        <span class="block text-[11px] text-[#56756b] mt-0.5">Government of Madhya Pradesh</span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-bold text-[#13513d] tracking-tight">AIGGPA ERP Login</h2>
+      <p class="text-xs sm:text-sm text-[#56756b] mt-1 mb-4">Enter your credentials to access the ERP portal.</p>
+
+      <div id="alert-7" class="hidden mb-3 p-2.5 rounded-lg text-xs items-center gap-2"></div>
+
+      <form onsubmit="return handleDemoSubmit(event, 7)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-[#173f34] mb-1">Username / User ID</label>
+          <input id="u-7" type="text" placeholder="Enter your user ID" class="w-full h-10 px-3.5 bg-white border border-[#c9ddd3] rounded-xl text-sm text-[#173f34] focus:outline-none focus:border-[#16735a] focus:ring-2 focus:ring-[#16735a]/15" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#173f34] mb-1">Password</label>
+          <div class="relative">
+            <input id="p-7" type="password" placeholder="Enter your password" class="w-full h-10 pl-3.5 pr-10 bg-white border border-[#c9ddd3] rounded-xl text-sm text-[#173f34] focus:outline-none focus:border-[#16735a] focus:ring-2 focus:ring-[#16735a]/15" />
+            <button type="button" onclick="togglePw('p-7', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#16735a] hover:text-[#13513d]">
+              <i class="fa-solid fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#173f34] mb-1">Security verification</label>
+          <div class="flex items-center gap-2">
+            <canvas id="cv-7" width="122" height="40" class="rounded-lg border border-[#c9ddd3] bg-white shrink-0"></canvas>
+            <button type="button" onclick="drawCap(7)" class="h-10 w-10 rounded-lg border border-[#c9ddd3] bg-[#eef5f1] hover:bg-[#dfece5] text-[#16735a] grid place-items-center shrink-0">
+              <i class="fa-solid fa-arrows-rotate text-sm"></i>
+            </button>
+            <input id="ci-7" type="text" maxlength="8" placeholder="Enter code" class="w-full min-w-0 h-10 px-3 bg-white border border-[#c9ddd3] rounded-xl text-sm text-[#173f34] focus:outline-none focus:border-[#16735a]" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-0.5">
+          <label class="inline-flex items-center gap-1.5 text-[#56756b] cursor-pointer"><input type="checkbox" checked /> Remember me</label>
+          <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(7, 'Password recovery is available in the live portal.', 'ok')" class="text-[#16735a] font-semibold hover:underline">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="w-full h-11 rounded-full bg-[#16735a] hover:bg-[#135e49] text-white text-sm font-semibold shadow-lg shadow-emerald-900/20 transition flex items-center justify-between px-5">
+          <span>Sign in</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </main>
+
+    <footer class="hidden md:block text-center text-[11px] text-white/90 relative z-10">
+      &copy; 2026 AIGGPA. All rights reserved. &bull; Government of Madhya Pradesh
+    </footer>
+  </section>
+
+  <!-- ==================== OPTION 8: EDITORIAL BLUE SPLIT ==================== -->
+  <section id="view-8" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v8-outer-bg text-[#112343] px-4 sm:px-8 py-4 sm:py-6">
+    <div class="hidden md:block"></div>
+
+    <main class="w-full max-w-[1160px] mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 items-stretch rounded-[22px] overflow-hidden bg-white shadow-2xl shadow-slate-900/10">
+      <!-- Left Editorial Blue Campus Panel -->
+      <div class="hidden md:flex lg:col-span-7 v8-campus-blue text-white p-7 sm:p-9 flex-col justify-between gap-5">
+        <div class="border-b border-white/20 pb-4 max-w-md">
+          <div class="flex items-center gap-3 mb-3">
+            <img src="assets/MP_LOGO.svg" alt="Madhya Pradesh emblem" class="w-11 h-11 object-contain p-1.5 bg-white rounded-lg" />
+            <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA logo" class="w-11 h-11 object-contain p-1.5 bg-white rounded-lg" />
+          </div>
+          <strong class="block text-sm font-semibold leading-snug">Atal Bihari Vajpayee Institute of Good Governance and Policy Analysis</strong>
+          <span class="block text-xs text-blue-100/80 mt-1">Government of Madhya Pradesh</span>
+        </div>
+
+        <div>
+          <span class="text-[11px] font-semibold tracking-widest uppercase text-sky-200">AIGGPA &middot; ENTERPRISE RESOURCE PLANNING</span>
+          <h1 class="text-2xl sm:text-3xl font-bold leading-tight mt-2 mb-2">Integrated services.<br />Efficient governance.</h1>
+          <p class="text-xs sm:text-sm text-blue-100/85 max-w-md">Access institute services through one integrated platform for employees and administrators.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-blue-200 mb-2.5">Institute services</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-indian-rupee-sign text-sky-300 w-4 text-center"></i><span>Finance Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-users text-sky-300 w-4 text-center"></i><span>Human Resource Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-book-open text-sky-300 w-4 text-center"></i><span>Library Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-diagram-project text-sky-300 w-4 text-center"></i><span>Project Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-hotel text-sky-300 w-4 text-center"></i><span>Guest House Management</span></div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-cubes text-sky-300 w-4 text-center"></i><span>Store &amp; Procurement Management</span></div>
+            <div class="col-span-2 flex items-center gap-2.5 bg-white/10 rounded-lg px-3 py-2"><i class="fa-solid fa-user-shield text-sky-300 w-4 text-center"></i><span>Role Based User Access Management</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Clean White Form -->
+      <div class="lg:col-span-5 bg-white p-6 sm:p-9 flex flex-col justify-center">
+        <!-- Mobile-only Department Logo & Name -->
+        <div class="flex md:hidden items-center gap-3 pb-4 mb-4 border-b border-slate-200">
+          <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-9 w-auto" />
+          <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="h-9 w-auto" />
+          <div class="leading-tight">
+            <div class="text-xs font-extrabold text-[#112343]">AIGGPA ERP</div>
+            <div class="text-[11px] text-slate-500">Atal Bihari Vajpayee Institute of Good Governance &amp; Policy Analysis</div>
+          </div>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#112343]">AIGGPA ERP Login</h2>
+        <p class="text-xs sm:text-sm text-[#52627c] mt-1 mb-5">Enter your credentials to access the ERP portal.</p>
+
+        <div id="alert-8" class="hidden mb-4 p-3 rounded-lg text-xs sm:text-sm items-center gap-2"></div>
+
+        <form onsubmit="return handleDemoSubmit(event, 8)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-[#112343] mb-1">Username / User ID</label>
+            <input id="u-8" type="text" placeholder="Enter your user ID" class="w-full h-10 px-3.5 bg-[#fbfcfe] border border-[#ccd7e2] rounded-lg text-sm focus:outline-none focus:bg-white focus:border-[#174bc2] focus:ring-2 focus:ring-[#174bc2]/15" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#112343] mb-1">Password</label>
+            <div class="relative">
+              <input id="p-8" type="password" placeholder="Enter your password" class="w-full h-10 pl-3.5 pr-10 bg-[#fbfcfe] border border-[#ccd7e2] rounded-lg text-sm focus:outline-none focus:bg-white focus:border-[#174bc2] focus:ring-2 focus:ring-[#174bc2]/15" />
+              <button type="button" onclick="togglePw('p-8', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#174bc2] hover:text-[#112343]">
+                <i class="fa-solid fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#112343] mb-1">Security verification</label>
+            <div class="flex items-center gap-2">
+              <canvas id="cv-8" width="122" height="40" class="rounded border border-[#ccd7e2] bg-[#f2f6fa] shrink-0"></canvas>
+              <button type="button" onclick="drawCap(8)" class="h-10 w-10 rounded-lg border border-[#ccd7e2] bg-[#f2f6fa] hover:bg-[#e2ebf3] text-[#174bc2] grid place-items-center shrink-0">
+                <i class="fa-solid fa-arrows-rotate text-sm"></i>
+              </button>
+              <input id="ci-8" type="text" maxlength="8" placeholder="Enter code" class="w-full min-w-0 h-10 px-3 bg-[#fbfcfe] border border-[#ccd7e2] rounded-lg text-sm focus:outline-none focus:bg-white focus:border-[#174bc2]" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <label class="inline-flex items-center gap-1.5 text-[#52627c] cursor-pointer"><input type="checkbox" checked /> Remember me</label>
+            <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(8, 'Password recovery is available in the live portal.', 'ok')" class="text-[#174bc2] font-semibold hover:underline">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="w-full h-11 rounded-lg bg-[#174bc2] hover:brightness-95 text-white text-sm font-semibold shadow-lg shadow-blue-900/15 transition flex items-center justify-between px-4">
+            <span>Sign in</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="hidden md:flex justify-between text-xs text-[#52627c] max-w-[1160px] w-full mx-auto">
+      <span>&copy; 2026 AIGGPA. All rights reserved.</span>
+      <span>Government of Madhya Pradesh</span>
+    </footer>
+  </section>
+
+  <script>
+    const captchas = {};
+
+    function toggleTemplateDropdown() {
+      const menu = document.getElementById("templateDropdown");
+      const chev = document.getElementById("dropdownChevron");
+      menu.classList.toggle("open");
+      chev.classList.toggle("rotate-180");
+    }
+
+    function selectTemplate(num, btn) {
+      document.querySelectorAll(".login-view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + num).classList.add("active");
+
+      document.querySelectorAll(".tpl-item").forEach(item => {
+        item.classList.remove("bg-blue-600", "text-white");
+        item.classList.add("text-slate-200");
+        item.querySelector(".tpl-check").classList.add("hidden");
+      });
+      btn.classList.add("bg-blue-600", "text-white");
+      btn.classList.remove("text-slate-200");
+      btn.querySelector(".tpl-check").classList.remove("hidden");
+
+      document.getElementById("templateDropdown").classList.remove("open");
+      document.getElementById("dropdownChevron").classList.remove("rotate-180");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.addEventListener("click", function (e) {
+      const switcher = document.getElementById("templateSwitcher");
+      if (!switcher.contains(e.target)) {
+        document.getElementById("templateDropdown").classList.remove("open");
+        document.getElementById("dropdownChevron").classList.remove("rotate-180");
+      }
+    });
+
+    function pickV4Mod(btn) {
+      document.querySelectorAll(".mod-tab").forEach(b => {
+        b.classList.remove("active", "bg-teal-700", "text-white", "shadow-sm");
+        b.classList.add("text-teal-800");
+      });
+      btn.classList.add("active", "bg-teal-700", "text-white", "shadow-sm");
+      btn.classList.remove("text-teal-800");
+      activeDarkMod = btn.textContent;
+    }
+
+    function togglePw(id, btn) {
+      const el = document.getElementById(id);
+      const icon = btn.querySelector("i");
+      const show = el.type === "password";
+      el.type = show ? "text" : "password";
+      icon.classList.toggle("fa-eye", !show);
+      icon.classList.toggle("fa-eye-slash", show);
+    }
+
+    function drawCap(n) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const code = Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      captchas[n] = code;
+      const cv = document.getElementById("cv-" + n);
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = n === 4 ? "#f0fdfa" : n === 5 ? "#fef3c7" : "#eef2ff";
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.font = "bold 19px monospace";
+      ctx.fillStyle = n === 4 ? "#0f766e" : "#0f3460";
+      ctx.textBaseline = "middle";
+      [...code].forEach((ch, idx) => {
+        ctx.save();
+        ctx.translate(12 + idx * 17, cv.height / 2);
+        ctx.rotate((Math.random() - 0.5) * 0.25);
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+      });
+    }
+
+    function showDemoAlert(n, msg, type) {
+      const box = document.getElementById("alert-" + n);
+      const isOk = type === "ok";
+      box.className = "mb-4 p-3 rounded-xl text-xs sm:text-sm flex items-center gap-2 " +
+        (isOk ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-red-50 text-red-700 border border-red-200");
+      box.innerHTML = `<i class="fa-solid ${isOk ? "fa-circle-check" : "fa-circle-exclamation"}"></i> <span>${msg}</span>`;
+    }
+
+    function handleDemoSubmit(e, n) {
+      e.preventDefault();
+      const u = document.getElementById("u-" + n).value.trim();
+      const p = document.getElementById("p-" + n).value;
+      const c = document.getElementById("ci-" + n).value.trim().toUpperCase();
+      if (!u) { showDemoAlert(n, "Please enter Username / User ID.", "err"); return false; }
+      if (!p) { showDemoAlert(n, "Please enter Password.", "err"); return false; }
+      if (c !== captchas[n]) {
+        drawCap(n);
+        showDemoAlert(n, "Invalid security verification code.", "err");
+        return false;
+      }
+      const extra = "";
+      showDemoAlert(n, `Demo Login Successful! Welcome, ${u}${extra}.`, "ok");
+      return false;
+    }
+
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(drawCap);
+  </script>
+</body>
+</html>
