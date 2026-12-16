@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AIGGPA ERP Login — 5 Responsive Demo Templates</title>
+  <title>AIGGPA ERP Login — Responsive Demo Templates</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/aiggpa-login.css" />
+  <link rel="stylesheet" href="css/template2-login.css" />
   <style>
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; }
     .font-serif-gov { font-family: 'Merriweather', Georgia, serif; }
@@ -246,40 +248,395 @@
       <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
         Select Login Template
       </div>
-      <button type="button" data-view="6" data-name="Template 1: Radial Hub Portal" onclick="selectTemplate(6, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition">
-        <span class="flex items-center gap-2.5"><i class="fa-solid fa-circle-nodes w-4 text-center"></i> 1. Radial Hub Portal</span>
+      <button type="button" data-view="9" data-name="Template 1: AIGGPA Split Portal" onclick="selectTemplate(9, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-shield-halved w-4 text-center"></i> 1. AIGGPA Split Portal</span>
         <i class="fa-solid fa-check tpl-check"></i>
       </button>
-      <button type="button" data-view="1" data-name="Template 2: Institutional Split" onclick="selectTemplate(1, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
-        <span class="flex items-center gap-2.5"><i class="fa-solid fa-columns w-4 text-center"></i> 2. Institutional Split</span>
+      <button type="button" data-view="10" data-name="Template 2: Integrated Diagonal" onclick="selectTemplate(10, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-laptop-code w-4 text-center"></i> 2. Integrated Diagonal</span>
         <i class="fa-solid fa-check tpl-check hidden"></i>
       </button>
-      <button type="button" data-view="2" data-name="Template 3: Glassmorphic" onclick="selectTemplate(2, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
-        <span class="flex items-center gap-2.5"><i class="fa-solid fa-wand-magic-sparkles w-4 text-center"></i> 3. Glassmorphic Portal</span>
+      <button type="button" data-view="6" data-name="Template 3: Radial Hub Portal" onclick="selectTemplate(6, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-circle-nodes w-4 text-center"></i> 3. Radial Hub Portal</span>
         <i class="fa-solid fa-check tpl-check hidden"></i>
       </button>
-      <button type="button" data-view="3" data-name="Template 4: Infographic Showcase" onclick="selectTemplate(3, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
-        <span class="flex items-center gap-2.5"><i class="fa-solid fa-chart-pie w-4 text-center"></i> 4. Infographic Showcase</span>
+      <button type="button" data-view="1" data-name="Template 4: Institutional Split" onclick="selectTemplate(1, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-columns w-4 text-center"></i> 4. Institutional Split</span>
         <i class="fa-solid fa-check tpl-check hidden"></i>
       </button>
-      <button type="button" data-view="4" data-name="Template 5: Emerald GovTech" onclick="selectTemplate(4, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
-        <span class="flex items-center gap-2.5"><i class="fa-solid fa-building-columns w-4 text-center"></i> 5. Emerald GovTech</span>
+      <button type="button" data-view="2" data-name="Template 5: Glassmorphic" onclick="selectTemplate(2, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-wand-magic-sparkles w-4 text-center"></i> 5. Glassmorphic Portal</span>
         <i class="fa-solid fa-check tpl-check hidden"></i>
       </button>
-      <button type="button" data-view="5" data-name="Template 6: Official Heritage" onclick="selectTemplate(5, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
-        <span class="flex items-center gap-2.5"><i class="fa-solid fa-landmark w-4 text-center"></i> 6. Official Heritage</span>
+      <button type="button" data-view="3" data-name="Template 6: Infographic Showcase" onclick="selectTemplate(3, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-chart-pie w-4 text-center"></i> 6. Infographic Showcase</span>
         <i class="fa-solid fa-check tpl-check hidden"></i>
       </button>
-      <button type="button" data-view="7" data-name="Template 7: Emerald Central" onclick="selectTemplate(7, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
-        <span class="flex items-center gap-2.5"><i class="fa-solid fa-seedling w-4 text-center"></i> 7. Emerald Central</span>
+      <button type="button" data-view="4" data-name="Template 7: Emerald GovTech" onclick="selectTemplate(4, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-building-columns w-4 text-center"></i> 7. Emerald GovTech</span>
         <i class="fa-solid fa-check tpl-check hidden"></i>
       </button>
-      <button type="button" data-view="8" data-name="Template 8: Editorial Blue Split" onclick="selectTemplate(8, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
-        <span class="flex items-center gap-2.5"><i class="fa-solid fa-table-columns w-4 text-center"></i> 8. Editorial Blue Split</span>
+      <button type="button" data-view="5" data-name="Template 8: Official Heritage" onclick="selectTemplate(5, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-landmark w-4 text-center"></i> 8. Official Heritage</span>
+        <i class="fa-solid fa-check tpl-check hidden"></i>
+      </button>
+      <button type="button" data-view="7" data-name="Template 9: Emerald Central" onclick="selectTemplate(7, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-seedling w-4 text-center"></i> 9. Emerald Central</span>
+        <i class="fa-solid fa-check tpl-check hidden"></i>
+      </button>
+      <button type="button" data-view="8" data-name="Template 10: Editorial Blue Split" onclick="selectTemplate(8, this)" class="tpl-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition mt-0.5">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-table-columns w-4 text-center"></i> 10. Editorial Blue Split</span>
         <i class="fa-solid fa-check tpl-check hidden"></i>
       </button>
     </div>
   </div>
+
+  <!-- ==================== TEMPLATE 1: AIGGPA SPLIT PORTAL ==================== -->
+  <section id="view-9" class="login-view active">
+    <div class="login-portal-root">
+      <main class="login-main-container">
+        <section class="login-hero-section">
+          <div class="hero-bg-photo" aria-hidden="true"></div>
+          <div class="hero-bg-overlay" aria-hidden="true"></div>
+
+          <svg class="hero-wave-divider" viewBox="0 0 120 800" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 45 0 C 95 160 15 320 65 500 C 95 620 45 720 10 800 L 120 800 L 120 0 Z" fill="#ffffff"/>
+            <path d="M 20 0 C 75 160 -5 320 45 500 C 75 620 25 720 -10 800 L 10 800 C 45 720 95 620 65 500 C 15 320 95 160 45 0 Z" fill="rgba(59, 130, 246, 0.35)"/>
+          </svg>
+
+          <div class="hero-content-inner">
+            <div class="aiggpa-hero-header">
+              <a href="#" class="aiggpa-logo-link" title="Government of Madhya Pradesh">
+                <img src="assets/MP_LOGO.svg" alt="Madhya Pradesh Emblem" class="aiggpa-logo-img"/>
+              </a>
+              <span class="hero-logo-divider" aria-hidden="true"></span>
+              <a href="#" class="aiggpa-brand-link" title="AIGGPA Portal">
+                <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="aiggpa-logo-img aiggpa-logo-mark"/>
+              </a>
+            </div>
+
+            <h1 class="aiggpa-main-title">
+              Atal Bihari Vajpayee Institute of Good Governance and Policy Analysis (AIGGPA)
+            </h1>
+
+            <div class="aiggpa-platform-banner">
+              <span class="platform-title-bold">Integrated ERP Platform</span>
+              <span class="platform-divider">|</span>
+              <span class="platform-subtitle">Core Management Modules</span>
+            </div>
+
+            <div class="aiggpa-modules-panel">
+              <div class="aiggpa-modules-grid">
+                <div class="module-card card-admin">
+                  <span class="module-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9" cy="7" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/>
+                      <circle cx="17" cy="9" r="2.2"/><path d="M17 13.5a4 4 0 0 1 4 4V20"/>
+                    </svg>
+                  </span>
+                  <span class="module-card-title">Human Resource Management</span>
+                  <span class="module-card-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                </div>
+
+                <div class="module-card card-finance">
+                  <span class="module-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 4h12"/><path d="M6 9h12"/><path d="M6 14l8 7"/><path d="M6 14h3a5 5 0 0 0 0-10"/>
+                    </svg>
+                  </span>
+                  <span class="module-card-title">Finance Management</span>
+                  <span class="module-card-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                </div>
+
+                <div class="module-card card-project">
+                  <span class="module-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="4" width="13" height="16" rx="2"/><path d="M8 9h5M8 13h4M8 17h2"/>
+                      <path d="M18 6l2.5 2.5-5.5 5.5-2.5.5.5-2.5L18 6z"/>
+                    </svg>
+                  </span>
+                  <span class="module-card-title">Project Management</span>
+                  <span class="module-card-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                </div>
+
+                <div class="module-card card-guesthouse">
+                  <span class="module-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 10l9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M9 20v-5h6v5"/><path d="M9 12h6"/>
+                    </svg>
+                  </span>
+                  <span class="module-card-title">Guest House Management</span>
+                  <span class="module-card-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                </div>
+
+                <div class="module-card card-store">
+                  <span class="module-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+                    </svg>
+                  </span>
+                  <span class="module-card-title">Store &amp; Procurement Management</span>
+                  <span class="module-card-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                </div>
+
+                <div class="module-card card-library">
+                  <span class="module-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 5.5C5.5 5.5 9 6.5 12 9c3-2.5 6.5-3.5 10-3.5v13c-3.5 0-7 1-10 3.5-3-2.5-6.5-3.5-10-3.5v-13z"/><path d="M12 9v13"/>
+                    </svg>
+                  </span>
+                  <span class="module-card-title">Library Management</span>
+                  <span class="module-card-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                </div>
+
+                <div class="module-card card-roles">
+                  <span class="module-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9" cy="7" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2"/>
+                      <rect x="13" y="13" width="8" height="6" rx="1.5"/><path d="M15 13v-1.5a2 2 0 0 1 4 0V13"/>
+                    </svg>
+                  </span>
+                  <span class="module-card-title">Role Based User Access Management</span>
+                  <span class="module-card-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="login-card-container">
+          <div class="right-corner-decor top-right" aria-hidden="true"></div>
+          <div class="right-corner-decor bottom-right" aria-hidden="true"></div>
+          <div class="login-card-content">
+            <div class="login-card-inner">
+              <div class="login-brand-header">
+                <div class="card-top-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M12 2L4 5.5v5.6c0 5.1 3.4 9.8 8 11 4.6-1.2 8-5.9 8-11V5.5L12 2z"/>
+                    <rect x="9.2" y="10.8" width="5.6" height="4.4" rx="1" fill="#ffffff"/>
+                    <path d="M10.4 10.8V9.4a1.6 1.6 0 0 1 3.2 0v1.4" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="login-brand-divider" aria-hidden="true"></span>
+                <h2 class="card-login-title">AIGGPA ERP LOGIN</h2>
+              </div>
+
+              <div id="alert-9" class="hidden"></div>
+
+              <form onsubmit="return handleDemoSubmit(event, 9)" class="login-form-body" novalidate>
+                <div class="form-group">
+                  <label for="u-9" class="form-label">Username / User ID <span class="text-red-500">*</span></label>
+                  <div class="input-with-icon">
+                    <span class="input-icon">
+                      <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+                      </svg>
+                    </span>
+                    <input type="text" id="u-9" class="form-control-input" placeholder="Enter Username" required/>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="p-9" class="form-label">Password <span class="text-red-500">*</span></label>
+                  <div class="input-with-icon">
+                    <span class="input-icon">
+                      <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                    </span>
+                    <input type="password" id="p-9" class="form-control-input has-trailing-action" placeholder="Enter Password" required/>
+                    <button type="button" onclick="togglePw('p-9', this)" class="password-toggle-btn" aria-label="Toggle password visibility">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ci-9">Security Verification Code <span class="text-red-500">*</span></label>
+                  <div class="captcha-row">
+                    <div class="captcha-box"><canvas id="cv-9" class="captcha-canvas" width="120" height="36"></canvas></div>
+                    <button type="button" onclick="drawCap(9)" class="captcha-refresh-btn" title="Refresh Security Code" aria-label="Refresh Captcha">
+                      <i class="fa-solid fa-rotate"></i>
+                    </button>
+                    <input type="text" id="ci-9" placeholder="Enter code" class="form-control-input captcha-input" maxlength="6" autocomplete="off" required/>
+                  </div>
+                </div>
+
+                <div class="form-options-row">
+                  <label class="remember-me-label"><input type="checkbox" class="remember-checkbox"/><span>Remember me</span></label>
+                  <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(9, 'Password recovery is available in the live portal.', 'ok')" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="submit-login-btn">
+                  <i class="fa-solid fa-right-to-bracket"></i>
+                  <span>Sign In</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <!-- ==================== TEMPLATE 2: INTEGRATED DIAGONAL PORTAL ==================== -->
+  <section id="view-10" class="login-view">
+    <div class="t2-page-shell">
+      <main class="t2-main-grid">
+        <section class="t2-hero-panel">
+          <div class="t2-hero-top">
+            <div class="t2-brand-row">
+              <img src="assets/MP_LOGO.svg" alt="Madhya Pradesh Emblem" class="t2-logo-item"/>
+              <span class="t2-logo-sep" aria-hidden="true"></span>
+              <img src="assets/Aiggpa_Logo.svg" alt="AIGGPA Logo" class="t2-logo-item"/>
+              <div class="t2-institute-name">
+                Atal Bihari Vajpayee Institute of Good Governance and Policy Analysis (AIGGPA)
+              </div>
+            </div>
+
+            <p class="t2-institute-sub">
+              (A registered body of <strong>Government of Madhya Pradesh</strong> under<br/>
+              <strong>Public Service Management Department</strong>)
+            </p>
+
+            <div class="t2-accent-bar" aria-hidden="true"></div>
+            <h1 class="t2-hero-heading">
+              AIGGPA<br/>
+              Integrated <span class="t2-teal-text">ERP Platform</span>
+            </h1>
+            <p class="t2-hero-desc">
+              A unified digital platform for administration, operations and institutional management.
+            </p>
+
+            <div class="t2-modules-strip">
+              <div class="t2-module-tile t2-tile-admin">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="3" width="6" height="4" rx="1"/><path d="M12 7v4"/><path d="M5 14v-3h14v3"/>
+                  <rect x="3" y="14" width="4" height="4" rx="1"/><rect x="10" y="14" width="4" height="4" rx="1"/><rect x="17" y="14" width="4" height="4" rx="1"/>
+                </svg>
+                <span class="t2-tile-label">Human Resource Management</span>
+              </div>
+              <div class="t2-module-tile t2-tile-finance">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                </svg>
+                <span class="t2-tile-label">Finance Management</span>
+              </div>
+              <div class="t2-module-tile t2-tile-project">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span class="t2-tile-label">Project Management</span>
+              </div>
+              <div class="t2-module-tile t2-tile-guest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7v11"/><path d="M21 11v7"/><path d="M3 14h18"/><path d="M7 11h4v3H7z"/>
+                </svg>
+                <span class="t2-tile-label">Guest House Management</span>
+              </div>
+              <div class="t2-module-tile t2-tile-store">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+                </svg>
+                <span class="t2-tile-label">Store &amp; Procurement Management</span>
+              </div>
+              <div class="t2-module-tile t2-tile-library">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 5.5C5.5 5.5 9 6.5 12 9c3-2.5 6.5-3.5 10-3.5v13c-3.5 0-7 1-10 3.5-3-2.5-6.5-3.5-10-3.5v-13z"/><path d="M12 9v13"/>
+                </svg>
+                <span class="t2-tile-label">Library Management</span>
+              </div>
+              <div class="t2-module-tile t2-tile-roles">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="7" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/>
+                  <circle cx="17" cy="9" r="2.2"/><path d="M17 13.5a4 4 0 0 1 4 4V20"/>
+                </svg>
+                <span class="t2-tile-label">Role Based User Access Management</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="t2-right-panel">
+          <div class="t2-login-card">
+            <div class="t2-card-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="5" width="16" height="10" rx="1.8"/>
+                <path d="M2.5 18.5L4 15h16l1.5 3.5a1 1 0 0 1-.9 1.5H3.4a1 1 0 0 1-.9-1.5z"/>
+                <line x1="10.5" y1="17.5" x2="13.5" y2="17.5"/>
+              </svg>
+            </div>
+
+            <h2 class="t2-card-title">AIGGPA <span>ERP Login</span></h2>
+            <p class="t2-card-subtitle">Enter your credentials to access the ERP platform</p>
+
+            <div id="alert-10" class="hidden"></div>
+
+            <form onsubmit="return handleDemoSubmit(event, 10)" class="login-form-body" novalidate>
+              <div class="form-group">
+                <label for="u-10" class="form-label">Username / User ID <span class="text-red-500">*</span></label>
+                <div class="input-with-icon">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </span>
+                  <input type="text" id="u-10" class="form-control-input" placeholder="Enter username" required/>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="p-10" class="form-label">Password <span class="text-red-500">*</span></label>
+                <div class="input-with-icon">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </span>
+                  <input type="password" id="p-10" class="form-control-input has-trailing-action" placeholder="Enter password" required/>
+                  <button type="button" onclick="togglePw('p-10', this)" class="password-toggle-btn" aria-label="Toggle password visibility">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ci-10">Security Verification Code <span class="text-red-500">*</span></label>
+                <div class="captcha-row">
+                  <div class="captcha-box"><canvas id="cv-10" class="captcha-canvas" width="120" height="36"></canvas></div>
+                  <button type="button" onclick="drawCap(10)" class="captcha-refresh-btn" title="Refresh Security Code" aria-label="Refresh Captcha">
+                    <i class="fa-solid fa-rotate"></i>
+                  </button>
+                  <input type="text" id="ci-10" placeholder="Enter code" class="form-control-input captcha-input" maxlength="6" autocomplete="off" required/>
+                </div>
+              </div>
+
+              <div class="form-options-row">
+                <label class="remember-me-label"><input type="checkbox" class="remember-checkbox"/><span>Remember me</span></label>
+                <a href="#forgot" onclick="event.preventDefault(); showDemoAlert(10, 'Password recovery is available in the live portal.', 'ok')" class="forgot-link">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="submit-login-btn">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>Sign In</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="t2-footer-bar">
+        <div>&copy; 2026 Atal Bihari Vajpayee Institute of Good Governance and Policy Analysis (AIGGPA). All Rights Reserved.</div>
+        <div class="t2-footer-links">
+          <a href="#privacy">Privacy Policy</a>
+          <span class="t2-footer-sep">|</span>
+          <a href="#terms">Terms of Service</a>
+          <span class="t2-footer-sep">|</span>
+          <a href="#accessibility">Accessibility Statement</a>
+        </div>
+      </footer>
+    </div>
+  </section>
 
   <!-- ==================== OPTION 1: INSTITUTIONAL SPLIT ==================== -->
   <section id="view-1" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col lg:grid lg:grid-cols-12 bg-slate-100 text-slate-900">
@@ -1103,7 +1460,7 @@
   </section>
 
   <!-- ==================== OPTION 6: RADIAL HUB PORTAL ==================== -->
-  <section id="view-6" class="login-view active min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v6-sky-bg text-slate-900 relative overflow-x-hidden">
+  <section id="view-6" class="login-view min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col justify-between v6-sky-bg text-slate-900 relative overflow-x-hidden">
     <!-- Top-Left Official Header -->
     <header class="w-full px-4 sm:px-8 pt-12 sm:pt-3 pb-1 flex items-center gap-2.5 sm:gap-3 pr-4 sm:pr-64 relative z-10 shrink-0">
       <img src="assets/MP_LOGO.svg" alt="MP Emblem" class="h-8 sm:h-10 w-auto" />
@@ -1544,7 +1901,7 @@
       return false;
     }
 
-    [1, 2, 3, 4, 5, 6, 7, 8].forEach(drawCap);
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(drawCap);
   </script>
 </body>
 </html>
